@@ -13,6 +13,8 @@ import { useState } from "react";
 import type { Task } from "@/types/task";
 import { cn } from "@/lib/utils";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { FieldGroup } from "@/components/ui/field";
 
 export default function Dashboard() {
   const [tasks, setTasks] = useState<Task[]>([
@@ -78,7 +80,9 @@ export default function Dashboard() {
                       {tasks.map((task) => (
                         <li key={task.id} className="flex items-start gap-3">
                           <Checkbox className="my-auto" />
-                          <button  className={cn("text-left flex-1 space-y-0.5")} >
+                          <button
+                            className={cn("text-left flex-1 space-y-0.5")}
+                          >
                             <h1 className={cn("font-medium ")}>{task.title}</h1>
                             <p className={cn("text-muted-foreground text-sm")}>
                               {task.description}
@@ -93,6 +97,25 @@ export default function Dashboard() {
             </div>
           </div>
         </div>
+
+        <Dialog>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>
+
+              </DialogTitle>
+              <DialogDescription>
+                
+              </DialogDescription>
+            </DialogHeader>
+            <FieldGroup>
+
+            </FieldGroup>
+            <DialogFooter>
+
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </SidebarInset>
     </SidebarProvider>
   );
