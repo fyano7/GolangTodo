@@ -13,10 +13,14 @@ import { useState } from "react";
 import type { Task } from "@/types/task";
 import { cn } from "@/lib/utils";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FieldGroup } from "@/components/ui/field";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Field, FieldGroup } from "@/components/ui/field";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 export default function Dashboard() {
+  const [isDialogForOpen, setIsDialogForOpen] = useState<boolean>(false);
   const [tasks, setTasks] = useState<Task[]>([
     {
       id: "1",
@@ -71,7 +75,7 @@ export default function Dashboard() {
                       <CardTitle>Task list</CardTitle>
                       <CardDescription>Your current tasks list</CardDescription>
                     </div>
-                    <Button className="ml-auto my-auto bg-black text-white">
+                    <Button className="ml-auto my-auto " onClick={() => setIsDialogForOpen(true)}>
                       Add Task
                     </Button>
                   </CardHeader>
@@ -98,21 +102,30 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <Dialog>
+        <Dialog open={isDialogForOpen} onOpenChange={setIsDialogForOpen}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>
-
-              </DialogTitle>
+              <DialogTitle> New Task </DialogTitle>
               <DialogDescription>
-                
+              fill in the details for the new task.
               </DialogDescription>
             </DialogHeader>
             <FieldGroup>
+              <Field> 
+                <Label> Title </Label>
+                <Input />
+              </Field>
+              <Field>
+                <Label> Description </Label>
+                <Textarea />
 
+              </Field>
             </FieldGroup>
             <DialogFooter>
-
+              <DialogClose asChild>
+                <Button variant="outline"> Close </Button>
+              </DialogClose>
+              <Button> Save Changes </Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
