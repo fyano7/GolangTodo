@@ -1,3 +1,4 @@
+import { is } from "zod/v4/locales";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -35,5 +36,24 @@ export const useAuthStore = create<AuthState>()(
                 isAuthenticated: false,
             });
         },
-    }))
+
+        setUser: (user: AuthUser | null) => {
+            set({
+                user,
+                isAuthenticated: !!get().apiKey,
+                
+            });
+        },
+
+
+    }),
+        {
+            name: "taskly-auth",
+            partialize: (state) => ({
+                apiKey: state.apiKey,
+                user: state.user,
+                isAuthenticated: state.isAuthenticated,
+            })
+        },
+    ),
 );
